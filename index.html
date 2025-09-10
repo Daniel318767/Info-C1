@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía - Sistema de Gestión de Inventario</title>
+    <style>
+        :root {
+            --primary: #4a7c59;
+            --secondary: #8d5b4c;
+            --accent: #f2c57c;
+            --light: #f8f4e3;
+            --dark: #2a3d45;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+        }
+        
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed var(--accent);
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+        
+        .team-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid var(--accent);
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .screenshot {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin: 15px 0;
+            border: 1px solid #ddd;
+        }
+        
+        .conclusion-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .tech-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-right: 15px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            background: var(--dark);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Sistema de Gestión de Inventario para Cafeterías</h1>
+            <p class="subtitle">Prototipo desarrollado en Python con herramientas de IA</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> Resumen del Proyecto</h2>
+            <p>Se desarrolló un prototipo funcional en Python para la gestión de inventarios en cafeterías pequeñas, utilizando la metodología Design Thinking. El sistema permite registrar, actualizar, buscar y eliminar productos, realizar ventas y generar reportes básicos de inventario, mediante una interfaz de consola con persistencia en archivo JSON.</p>
+            
+            <div class="tech-stack">
+                <i class="fab fa-python tech-icon"></i>
+                <div>
+                    <h3>Tecnologías Utilizadas</h3>
+                    <p>Python, JSON, GitHub Copilot, Tabnine, Replit AI</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-users"></i> Equipo de Desarrollo</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="https://placehold.co/120x120/4a7c59/white?text=N" alt="Nahun Saldivar" class="team-img">
+                    <h3>Nahun Saldivar</h3>
+                    <p>Ingeniería de Sistemas</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://placehold.co/120x120/8d5b4c/white?text=A" alt="Axel Núñez" class="team-img">
+                    <h3>Axel Núñez</h3>
+                    <p>Ingeniería de Sistemas</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://placehold.co/120x120/4a7c59/white?text=S" alt="Steve Huaman" class="team-img">
+                    <h3>Steve Huaman</h3>
+                    <p>Ingeniería de Sistemas</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://placehold.co/120x120/8d5b4c/white?text=D" alt="Daniel Quispirroca" class="team-img">
+                    <h3>Daniel Quispirroca</h3>
+                    <p>Ingeniería de Sistemas</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-exclamation-circle"></i> Problema Identificado</h2>
+            <p>Las cafeterías de pequeña escala carecen de sistemas automatizados para gestionar inventario. Actualmente dependen de métodos manuales como libretas o archivos de Excel no colaborativos, lo que genera:</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-times"></i> Falta de precisión</h3>
+                    <p>Errores en el registro manual del stock disponible.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-clock"></i> Pérdida de tiempo</h3>
+                    <p>Registros manuales consumen tiempo valioso.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-chart-line"></i> Dificultad para prever</h3>
+                    <p>Complicaciones para anticipar reposiciones necesarias.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> Solución Propuesta</h2>
+            <p>Implementar un sistema digital de gestión de inventario simple desarrollado en Python, con persistencia en archivos JSON e interfaz por consola.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-user-check"></i> Enfoque en el usuario</h3>
+                    <p>Interfaz simple y familiar para usuarios con poca experiencia técnica.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-bolt"></i> Simplicidad</h3>
+                    <p>JSON es fácil de usar y entender; no requiere base de datos compleja.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-expand-arrows-alt"></i> Escalabilidad</h3>
+                    <p>Arquitectura modular y POO permiten ampliar funcionalidades fácilmente.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-laptop"></i> Portabilidad</h3>
+                    <p>Funciona en cualquier SO con Python, sin necesidad de internet.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-cogs"></i> Funcionalidades</h2>
+            <ul class="feature-list">
+                <li>Mostrar inventario completo con información detallada de productos</li>
+                <li>Agregar nuevos productos al sistema</li>
+                <li>Modificar información de productos existentes</li>
+                <li>Eliminar productos del inventario</li>
+                <li>Registrar ventas y actualizar automáticamente el stock</li>
+                <li>Registrar compras/reabastecimiento de productos</li>
+                <li>Mostrar productos con stock bajo (alertas)</li>
+                <li>Mostrar productos caducados o próximos a caducar</li>
+                <li>Generar reportes básicos de inventario</li>
+            </ul>
+            
+            <img src="https://placehold.co/800x400/4a7c59/white?text=Captura+del+Sistema+de+Inventario" alt="Captura del sistema de inventario" class="screenshot">
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-brain"></i> Herramientas de IA Utilizadas</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-code"></i> VS Code + GitHub Copilot</h3>
+                    <p>Ayudó en la escritura rápida de estructuras de control y manejo de excepciones.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-terminal"></i> Replit con AI Assist</h3>
+                    <p>Utilizado para depuración y sugerencias de sintaxis en tiempo real.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-robot"></i> Tabnine</h3>
+                    <p>Empleado como predictor de código en tiempo real para optimizar la escritura.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Resultados y Beneficios</h2>
+            <div class="conclusion-card">
+                <h3><i class="fas fa-check-circle"></i> Desarrollo acelerado en ~40%</h3>
+                <p>El uso de editores con IA optimizó significativamente el tiempo de desarrollo.</p>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-thumbs-up"></i> Pruebas con usuarios</h3>
+                    <p>Dueños de cafeterías reportaron facilidad para agregar productos y velocidad aceptable en operaciones.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-sync-alt"></i> Mejoras implementadas</h3>
+                    <p>Se agregaron mensajes de confirmación, opción de ayuda y se mejoró el formato de visualización.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Conclusiones y Lecciones Aprendidas</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-pen-fancy"></i> Design Thinking</h3>
+                    <p>La metodología aseguró que el sistema respondiera a necesidades reales de los usuarios.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-database"></i> Persistencia en JSON</h3>
+                    <p>Resultó ser suficiente para un prototipo funcional, simple y efectivo.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-paint-brush"></i> Futuras mejoras</h3>
+                    <p>Para una versión futura: considerar una interfaz gráfica con Tkinter o PyQt.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Proyecto desarrollado para el curso de Construcción de Software - 2025</p>
+            <p>Universidad Nacional de Ingeniería - Facultad de Ingeniería de Sistemas</p>
+        </div>
+    </footer>
+</body>
+</html>
